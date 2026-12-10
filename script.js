@@ -22,6 +22,19 @@
   }, { passive: true });
   syncScroll();
 
+  // Animate once, without hiding content or delaying focus if JS is unavailable.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    const entrance = new IntersectionObserver(entries => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        entrance.unobserve(target);
+        if (!reduceMotion.matches && !target.matches(':focus-within')) target.classList.add('reveal-enter');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(section => entrance.observe(section));
+  }
+
   function closeMenu(returnFocus = false) {
     if (mobileNav.hidden) return;
     mobileNav.hidden = true;
