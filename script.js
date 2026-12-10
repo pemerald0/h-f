@@ -6,20 +6,39 @@
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const config = window.HF_CONFIG || {};
+  const sectionLinks = [...header.querySelectorAll('.desktop-nav a,.mobile-nav a')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  let currentSection;
   document.getElementById('year').textContent = new Date().getFullYear();
 
   function syncScroll() {
     const y = window.scrollY || document.documentElement.scrollTop;
-    header.classList.toggle('is-sticky', y > 24);
     const available = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const readingLine = header.querySelector('.header-inner').offsetHeight + Math.min(96, window.innerHeight * .12);
+    let section = '';
+    for (const candidate of sections) {
+      if (candidate.getBoundingClientRect().top <= readingLine) section = candidate.id;
+    }
+    if (y > 0 && y >= available - 2 && sections.length) section = sections[sections.length - 1].id;
+    header.classList.toggle('is-sticky', y > 24);
+    if (currentSection !== section) {
+      currentSection = section;
+      sectionLinks.forEach(link => {
+        if (link.hash === '#' + section) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / available)) + ')';
   }
   let framePending = false;
-  window.addEventListener('scroll', () => {
+  function queueScrollSync() {
     if (framePending) return;
     framePending = true;
     window.requestAnimationFrame(() => { syncScroll(); framePending = false; });
-  }, { passive: true });
+  }
+  window.addEventListener('scroll', queueScrollSync, {passive:true});
+  window.addEventListener('resize', queueScrollSync, {passive:true});
+  window.addEventListener('hf:languagechange', queueScrollSync);
   syncScroll();
 
   // Animate once, without hiding content or delaying focus if JS is unavailable.
@@ -36,6 +55,40 @@
   }
 
   const art = document.querySelector('.hero-art');
+  // Borrow the live site's pointer depth, but leave text, focus targets, and
+  // touch scrolling alone. The stable frame is measured at most once per paint.
+  const artFrame = art.querySelector('.emblem-frame');
+  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)');
+  let pointerFrame = 0;
+  let pointerPoint;
+  function resetTilt() {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    pointerPoint = null;
+    ['--tilt-x','--tilt-y','--sheen-x','--sheen-y'].forEach(key => artFrame.style.removeProperty(key));
+  }
+  artFrame.addEventListener('pointermove', event => {
+    if (!finePointer.matches || reduceMotion.matches || event.pointerType !== 'mouse') return;
+    pointerPoint = [event.clientX,event.clientY];
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      if (!pointerPoint) return;
+      const rect = artFrame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const clamp = value => Math.min(1,Math.max(0,value));
+      const x = clamp((pointerPoint[0] - rect.left) / rect.width);
+      const y = clamp((pointerPoint[1] - rect.top) / rect.height);
+      artFrame.style.setProperty('--tilt-x',((.5-y)*7).toFixed(2)+'deg');
+      artFrame.style.setProperty('--tilt-y',((x-.5)*7).toFixed(2)+'deg');
+      artFrame.style.setProperty('--sheen-x',(x*100).toFixed(1)+'%');
+      artFrame.style.setProperty('--sheen-y',(y*100).toFixed(1)+'%');
+    });
+  }, {passive:true});
+  artFrame.addEventListener('pointerleave',resetTilt);
+  artFrame.addEventListener('pointercancel',resetTilt);
+  finePointer.addEventListener('change',resetTilt);
+  reduceMotion.addEventListener('change',resetTilt);
   const replay = document.querySelector('.hero-replay');
   const refreshMotion = () => {
     replay.hidden = reduceMotion.matches;
