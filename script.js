@@ -5,13 +5,7 @@
   const progress = document.querySelector('.scroll-progress');
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
-  const tilt = document.getElementById('art-tilt');
   const config = window.HF_CONFIG || {};
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
-    document.documentElement.classList.add('js-motion');
-  }
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
   function syncScroll() {
@@ -42,37 +36,16 @@
     menuButton.setAttribute('aria-label', window.HF_I18N?.t(open ? 'menuClose' : 'menuOpen') || (open ? 'Close navigation' : 'Open navigation'));
     if (open) window.HF_I18N?.close();
   });
-  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    closeMenu();
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) target.focus({ preventScroll: true });
+  }));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
   document.addEventListener('click', event => {
     if (!mobileNav.hidden && !header.contains(event.target)) closeMenu();
   });
-  window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
-
-  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -35px 0px', threshold: .1 });
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-  } else {
-    document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
-  }
-
-  if (tilt && !prefersReducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
-    const parent = tilt.parentElement;
-    parent.addEventListener('pointermove', event => {
-      const bounds = parent.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      tilt.style.transform = 'rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 9).toFixed(2) + 'deg)';
-    });
-    parent.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
-  }
+  window.matchMedia('(min-width: 701px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
   // Contact details are always informational. Values render as plain text,
   // and direct call/email/map links appear only for valid published details.

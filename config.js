@@ -1,5 +1,5 @@
 /**
- * Hambazan Farhikhte — public contact directory.
+ * Hambazan Farhikhteh — public contact directory.
  * Add only official, approved business details here. Empty values intentionally
  * display “not yet published” and do NOT create dead links or guessed data.
  * No backend, forms, SMTP or database is used anywhere on this site.
