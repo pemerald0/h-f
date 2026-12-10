@@ -2,6 +2,10 @@
 
 A responsive, multilingual single-page company introduction and **informational contact directory**. Hosted as static HTML, CSS, and JavaScript on GitHub Pages.
 
+## Homepage interactions
+
+The homepage introduces the company with a short SVG logo animation and offers three conversation topics. The selected topic carries to the contact directory for reference; it stays in page memory and is never submitted or attached to any outbound link. The logo can be replayed; replay and motion automatically turn off for visitors using reduced motion.
+
 ## Contact directory — no backend needed
 
 The Contact section displays the business name, telephone, office address, and business email. A named contact can be added optionally. It has **no contact form, SMTP integration, database, or message storage**. Valid phone/email/address details become direct `tel:`, `mailto:` and map links; other details are display-only.

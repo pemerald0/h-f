@@ -68,6 +68,13 @@ const brandCopy = {
  ru:{industry:'ТОРГОВЛЯ И КОММЕРЦИЯ',tagline:'Отправная точка для делового общения.'},
  zh:{industry:'贸易与商业',tagline:'商务交流，从这里开始。'}
 };
+// Approved homepage copy and topic chooser, localized with the rest of the page.
+Object.assign(strings["en"], {"heroLead": "From conversation", "heroEnd": "to collaboration", "heroPrimary": "Ways to collaborate", "heroDescription": "Introduce your business, explore a possible collaboration, or start a new conversation.", "replayMotion": "Replay animation", "focus1": "Where should", "focus2": "we start?", "focusDescription": "Choose the topic closest to what you have in mind. Your selection carries through to the contact section.", "selectedTopic": "Selected topic", "continueTopic": "Continue with this topic", "changeTopic": "Change topic", "card1Title": "Introduce your business", "card1Description": "Tell us about your business and what brought you to Hambazan.", "card2Title": "Explore a collaboration", "card2Description": "Share the opportunity you have in mind and what you would like to explore together.", "card3Title": "Start a conversation", "card3Description": "If you do not have a specific topic yet, start with a short introduction."});
+Object.assign(strings["fa"], {"heroLead": "از گفت‌وگو", "heroEnd": "تا همکاری", "heroPrimary": "زمینه‌های همکاری", "heroDescription": "برای معرفی کسب‌وکار، بررسی یک فرصت یا شروع یک گفت‌وگوی تازه، از اینجا آغاز کنید.", "replayMotion": "پخش دوبارهٔ انیمیشن", "focus1": "از کجا شروع", "focus2": "کنیم؟", "focusDescription": "موضوع نزدیک به نیازتان را انتخاب کنید. هر انتخاب توضیح خودش را دارد و موضوع گفت‌وگو را برای مرحله‌ی بعد نگه می‌دارد.", "selectedTopic": "موضوع انتخاب‌شده", "continueTopic": "ادامه با این موضوع", "changeTopic": "تغییر موضوع", "card1Title": "معرفی کسب‌وکار", "card1Description": "درباره‌ی کسب‌وکارتان و دلیل آشنایی‌تان با همبازان بگویید.", "card2Title": "بررسی فرصت همکاری", "card2Description": "فرصتی را که در نظر دارید و انتظار خودتان از همکاری توضیح دهید.", "card3Title": "گفت‌وگوی تجاری", "card3Description": "اگر هنوز موضوع مشخصی ندارید، از یک گفت‌وگوی کوتاه شروع کنید."});
+Object.assign(strings["ar"], {"heroLead": "من الحوار", "heroEnd": "إلى التعاون", "heroPrimary": "مجالات التعاون", "heroDescription": "عرّفنا بنشاطك التجاري، أو استكشف فرصة للتعاون، أو ابدأ محادثة جديدة.", "replayMotion": "إعادة تشغيل الحركة", "focus1": "من أين", "focus2": "نبدأ؟", "focusDescription": "اختر الموضوع الأقرب إلى ما تفكر فيه. سيظهر اختيارك في قسم التواصل.", "selectedTopic": "الموضوع المختار", "continueTopic": "المتابعة بهذا الموضوع", "changeTopic": "تغيير الموضوع", "card1Title": "التعريف بنشاطك التجاري", "card1Description": "أخبرنا عن نشاطك التجاري وما الذي دفعك إلى التواصل معنا.", "card2Title": "استكشاف فرصة للتعاون", "card2Description": "شاركنا الفرصة التي تفكر فيها وما تود بحثه معنا.", "card3Title": "بدء محادثة", "card3Description": "إذا لم يكن لديك موضوع محدد بعد، فابدأ بتعريف قصير."});
+Object.assign(strings["de"], {"heroLead": "Vom Gespräch", "heroEnd": "zur Zusammenarbeit", "heroPrimary": "Möglichkeiten der Zusammenarbeit", "heroDescription": "Stellen Sie Ihr Unternehmen vor, erkunden Sie eine Zusammenarbeit oder beginnen Sie ein neues Gespräch.", "replayMotion": "Animation erneut abspielen", "focus1": "Wo fangen", "focus2": "wir an?", "focusDescription": "Wählen Sie das passende Thema. Ihre Auswahl erscheint im Kontaktbereich.", "selectedTopic": "Ausgewähltes Thema", "continueTopic": "Mit diesem Thema fortfahren", "changeTopic": "Thema ändern", "card1Title": "Ihr Unternehmen vorstellen", "card1Description": "Erzählen Sie uns von Ihrem Unternehmen und warum Sie mit uns in Kontakt treten möchten.", "card2Title": "Eine Zusammenarbeit erkunden", "card2Description": "Beschreiben Sie Ihre Idee und was Sie gemeinsam erkunden möchten.", "card3Title": "Ein Gespräch beginnen", "card3Description": "Wenn Sie noch kein konkretes Thema haben, beginnen Sie mit einer kurzen Vorstellung."});
+Object.assign(strings["ru"], {"heroLead": "От разговора", "heroEnd": "к сотрудничеству", "heroPrimary": "Возможности сотрудничества", "heroDescription": "Расскажите о своей компании, обсудите возможность сотрудничества или начните новый разговор.", "replayMotion": "Повторить анимацию", "focus1": "С чего", "focus2": "начнём?", "focusDescription": "Выберите подходящую тему. Она отобразится в разделе контактов.", "selectedTopic": "Выбранная тема", "continueTopic": "Продолжить с этой темой", "changeTopic": "Изменить тему", "card1Title": "Представить компанию", "card1Description": "Расскажите о своей компании и о том, почему решили с нами связаться.", "card2Title": "Обсудить сотрудничество", "card2Description": "Расскажите, какую возможность хотите обсудить и что хотели бы рассмотреть вместе.", "card3Title": "Начать разговор", "card3Description": "Если конкретной темы пока нет, начните с короткого знакомства."});
+Object.assign(strings["zh"], {"heroLead": "从对话", "heroEnd": "到合作", "heroPrimary": "了解合作方向", "heroDescription": "介绍您的企业、探索合作机会，或开启一段新的交流。", "replayMotion": "重播动画", "focus1": "从哪里", "focus2": "开始？", "focusDescription": "请选择最符合您需求的主题，您的选择将显示在联系方式区域。", "selectedTopic": "已选主题", "continueTopic": "继续了解此主题", "changeTopic": "更改主题", "card1Title": "介绍您的企业", "card1Description": "请介绍您的企业，并告诉我们您希望联系的原因。", "card2Title": "探索合作机会", "card2Description": "请分享您考虑的机会以及希望共同探讨的方向。", "card3Title": "开启交流", "card3Description": "如果尚未确定具体主题，可以先做一个简短的自我介绍。"});
 const rtl = new Set(['fa','ar']);
 const textTargets = {
  skip:'.skip-link',navAbout:'.desktop-nav a[href="#about"]',navFocus:'.desktop-nav a[href="#connect"]',navContact:'.desktop-nav a[href="#contact"]',
@@ -158,19 +165,19 @@ function translate(locale, announce = false) {
  brand.lang = current === 'fa' ? 'fa' : 'en';
  brand.textContent = current === 'fa' ? 'همبازان فرهیخته' : 'Hambazan Farhikhteh';
  setText('#hero-industry', branding.industry);
- setText('#hero-tagline', branding.tagline);
- setLead('.hero-actions .text-link',t.aboutCta);
- setText('.hero-actions .button-light span:first-child',t.navDetails);
+ for (const key of ['heroLead','heroEnd','heroPrimary','replayMotion','navDetails','selectedTopic','continueTopic','changeTopic']) {
+   document.querySelectorAll('[data-i18n="'+key+'"]').forEach(el => { el.textContent = t[key]; });
+ }
  setLead('.contact .directory-heading .directory-eyebrow',t.directoryTitle);
  const eyebrow = document.querySelector('.directory-eyebrow');
  if (eyebrow) {
    const nodes = Array.from(eyebrow.childNodes).filter(n=>n.nodeType === Node.TEXT_NODE);
    if (nodes[1]) nodes[1].nodeValue = ' ' + t.directoryReference;
  }
- const cards = document.querySelectorAll('.focus-card');
- cards.forEach((card, i) => {
-   setText('.focus-card:nth-child('+(i+1)+') strong',t['card'+(i+1)+'Title']);
-   setText('.focus-card:nth-child('+(i+1)+') .focus-card-bottom > span:last-child',t['card'+(i+1)+'Description']);
+ document.querySelectorAll('.topic-button').forEach((_,i) => {
+   const n=i+1;
+   setText('[data-i18n="card'+n+'Title"]',t['card'+n+'Title']);
+   setText('[data-i18n="card'+n+'Description"]',t['card'+n+'Description']);
  });
  for (const [key,[selector,attribute]] of Object.entries(attrTargets)) {
    const node = document.querySelector(selector); if(node) node.setAttribute(attribute,t[key]);

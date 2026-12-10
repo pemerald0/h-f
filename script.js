@@ -35,6 +35,67 @@
     document.querySelectorAll('.reveal').forEach(section => entrance.observe(section));
   }
 
+  const art = document.querySelector('.hero-art');
+  const replay = document.querySelector('.hero-replay');
+  const refreshMotion = () => {
+    replay.hidden = reduceMotion.matches;
+    art.classList.toggle('motion-run', !reduceMotion.matches && !art.dataset.played);
+  };
+  refreshMotion();
+  art.dataset.played = 'true';
+  reduceMotion.addEventListener('change', refreshMotion);
+  replay.addEventListener('click', () => {
+    if (reduceMotion.matches) return;
+    art.classList.remove('motion-run');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!reduceMotion.matches) art.classList.add('motion-run');
+    }));
+  });
+
+  // The topic stays local to this page. The existing directory never sends it.
+  const topics = [...document.querySelectorAll('.topic-button')];
+  const response = document.querySelector('.topic-response');
+  const summary = document.querySelector('.topic-summary');
+  const contact = document.getElementById('contact');
+  let selected = 0;
+  function renderTopic(animate = false) {
+    const item = topics[selected];
+    const title = item.querySelector('strong').textContent;
+    const description = item.querySelector('.topic-source').textContent;
+    topics.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
+    response.querySelector('h3').textContent = title;
+    response.querySelector('p').textContent = description;
+    summary.querySelector('.topic-summary-title').textContent = title;
+    if (animate && !reduceMotion.matches) {
+      response.classList.remove('topic-changed');
+      requestAnimationFrame(() => requestAnimationFrame(() => response.classList.add('topic-changed')));
+    }
+  }
+  function moveTo(target) {
+    const hash = '#' + target.id;
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+    target.scrollIntoView({behavior: reduceMotion.matches ? 'instant' : 'smooth'});
+    target.focus({preventScroll:true});
+  }
+  renderTopic();
+  window.addEventListener('hf:languagechange', () => renderTopic());
+  topics.forEach((button, i) => button.addEventListener('click', () => {
+    if (selected !== i) {
+      selected = i;
+      renderTopic(true);
+    }
+  }));
+  document.querySelector('.topic-continue').addEventListener('click', event => {
+    event.preventDefault();
+    summary.hidden = false;
+    moveTo(contact);
+  });
+  summary.querySelector('a').addEventListener('click', event => {
+    event.preventDefault();
+    moveTo(document.getElementById('connect'));
+    topics[selected].focus({preventScroll:true});
+  });
+
   function closeMenu(returnFocus = false) {
     if (mobileNav.hidden) return;
     mobileNav.hidden = true;
