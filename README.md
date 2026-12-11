@@ -1,6 +1,10 @@
-# Hambazan Farhikhte · Business Contact Website
+# Hambazan Farhikhteh · Business Contact Website
 
-An animated, responsive, single-page company introduction and **informational contact directory**. Hosted as static HTML, CSS, and JavaScript on GitHub Pages.
+A responsive, multilingual single-page company introduction and **informational contact directory**. Hosted as static HTML, CSS, and JavaScript on GitHub Pages.
+
+## Homepage interactions
+
+The homepage introduces the company with a short SVG logo animation and offers three conversation topics. The selected topic carries to the contact directory for reference; it stays in page memory and is never submitted or attached to any outbound link. The logo can be replayed; replay and motion automatically turn off for visitors using reduced motion.
 
 ## Contact directory — no backend needed
 
@@ -36,9 +40,9 @@ Fill the actual details between quotes, commit, and GitHub Pages will automatica
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. Deploy by pushing to `main` with GitHub Pages configured to use GitHub Actions. The site URL is https://parsa-mirsaeed.github.io/h-f/.
+Open `http://localhost:8080`. Deploy by pushing to `main` with GitHub Pages configured to use GitHub Actions. The site URL is https://pemerald0.github.io/h-f/.
 
-No third-party API keys, server endpoints, trackers, cookies, contact-message collection, or build tools are required. The visual typefaces load from Google Fonts with local fallbacks. Reduced-motion preferences and visible keyboard focus are supported.
+No third-party API keys, server endpoints, trackers, cookies, contact-message collection, or build tools are required. The brand image and OFL-licensed Vazirmatn files are hosted with the site. Other scripts use system font fallbacks. Reduced-motion preferences and visible keyboard focus are supported.
 
 ## Languages and localization
 
@@ -46,6 +50,6 @@ The site includes **English, Russian, Persian (Farsi), Simplified Chinese, Germa
 
 Translations and accessibility strings are maintained together in `i18n.js`, while `config.js` stays the single source of truth for approved contact details. Company names, email addresses, international phone numbers, and the official address are not silently translated or reformatted.
 
-Typefaces use script-specific Google Fonts plus local fallbacks: Manrope for Russian, Noto Sans SC for Simplified Chinese, IBM Plex Sans Arabic for Arabic, and the original Space Grotesk / DM Sans for English and German. For Persian, the preferred family is **Yekan Bakh**, but this is a commercially licensed font and is **not bundled**. The fully working default is openly licensed **Vazirmatn**. If you have a valid Yekan Bakh website license, place your authorized WOFF2 asset in `assets/fonts/` and add the corresponding `@font-face` declaration in `styles.css`; do not commit unauthorized font files. The page remains readable if external font loading is blocked.
+The Persian interface uses the local Vazirmatn font. Its SIL Open Font License is in `assets/fonts/`. No external font services are requested. The full supplied brand lockup is in `assets/hambazan-brand.jpg`; the navigation reuses its emblem in a small frame.
 
-**Verification:** `node --check i18n.js`, `node --check script.js`; translation-key parity across all six dictionaries. Check the real GitHub Pages site on desktop and mobile for final visual QA after deployment.
+Verification:** `node --check i18n.js`, `node --check script.js`; translation-key parity across all six dictionaries. Check the real GitHub Pages site on desktop and mobile for final visual QA after deployment.

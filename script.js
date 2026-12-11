@@ -5,28 +5,149 @@
   const progress = document.querySelector('.scroll-progress');
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
-  const tilt = document.getElementById('art-tilt');
   const config = window.HF_CONFIG || {};
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
-    document.documentElement.classList.add('js-motion');
-  }
-
+  const sectionLinks = [...header.querySelectorAll('.desktop-nav a,.mobile-nav a')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  let currentSection;
   document.getElementById('year').textContent = new Date().getFullYear();
 
   function syncScroll() {
     const y = window.scrollY || document.documentElement.scrollTop;
-    header.classList.toggle('is-sticky', y > 24);
     const available = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const readingLine = header.querySelector('.header-inner').offsetHeight + Math.min(96, window.innerHeight * .12);
+    let section = '';
+    for (const candidate of sections) {
+      if (candidate.getBoundingClientRect().top <= readingLine) section = candidate.id;
+    }
+    if (y > 0 && y >= available - 2 && sections.length) section = sections[sections.length - 1].id;
+    header.classList.toggle('is-sticky', y > 24);
+    if (currentSection !== section) {
+      currentSection = section;
+      sectionLinks.forEach(link => {
+        if (link.hash === '#' + section) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
     progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / available)) + ')';
   }
   let framePending = false;
-  window.addEventListener('scroll', () => {
+  function queueScrollSync() {
     if (framePending) return;
     framePending = true;
     window.requestAnimationFrame(() => { syncScroll(); framePending = false; });
-  }, { passive: true });
+  }
+  window.addEventListener('scroll', queueScrollSync, {passive:true});
+  window.addEventListener('resize', queueScrollSync, {passive:true});
+  window.addEventListener('hf:languagechange', queueScrollSync);
   syncScroll();
+
+  // Animate once, without hiding content or delaying focus if JS is unavailable.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    const entrance = new IntersectionObserver(entries => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        entrance.unobserve(target);
+        if (!reduceMotion.matches && !target.matches(':focus-within')) target.classList.add('reveal-enter');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(section => entrance.observe(section));
+  }
+
+  const art = document.querySelector('.hero-art');
+  // Borrow the live site's pointer depth, but leave text, focus targets, and
+  // touch scrolling alone. The stable frame is measured at most once per paint.
+  const artFrame = art.querySelector('.emblem-frame');
+  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)');
+  let pointerFrame = 0;
+  let pointerPoint;
+  function resetTilt() {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    pointerPoint = null;
+    ['--tilt-x','--tilt-y','--sheen-x','--sheen-y'].forEach(key => artFrame.style.removeProperty(key));
+  }
+  artFrame.addEventListener('pointermove', event => {
+    if (!finePointer.matches || reduceMotion.matches || event.pointerType !== 'mouse') return;
+    pointerPoint = [event.clientX,event.clientY];
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      if (!pointerPoint) return;
+      const rect = artFrame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const clamp = value => Math.min(1,Math.max(0,value));
+      const x = clamp((pointerPoint[0] - rect.left) / rect.width);
+      const y = clamp((pointerPoint[1] - rect.top) / rect.height);
+      artFrame.style.setProperty('--tilt-x',((.5-y)*7).toFixed(2)+'deg');
+      artFrame.style.setProperty('--tilt-y',((x-.5)*7).toFixed(2)+'deg');
+      artFrame.style.setProperty('--sheen-x',(x*100).toFixed(1)+'%');
+      artFrame.style.setProperty('--sheen-y',(y*100).toFixed(1)+'%');
+    });
+  }, {passive:true});
+  artFrame.addEventListener('pointerleave',resetTilt);
+  artFrame.addEventListener('pointercancel',resetTilt);
+  finePointer.addEventListener('change',resetTilt);
+  reduceMotion.addEventListener('change',resetTilt);
+  const replay = document.querySelector('.hero-replay');
+  const refreshMotion = () => {
+    replay.hidden = reduceMotion.matches;
+    art.classList.toggle('motion-run', !reduceMotion.matches && !art.dataset.played);
+  };
+  refreshMotion();
+  art.dataset.played = 'true';
+  reduceMotion.addEventListener('change', refreshMotion);
+  replay.addEventListener('click', () => {
+    if (reduceMotion.matches) return;
+    art.classList.remove('motion-run');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!reduceMotion.matches) art.classList.add('motion-run');
+    }));
+  });
+
+  // The topic stays local to this page. The existing directory never sends it.
+  const topics = [...document.querySelectorAll('.topic-button')];
+  const response = document.querySelector('.topic-response');
+  const summary = document.querySelector('.topic-summary');
+  const contact = document.getElementById('contact');
+  let selected = 0;
+  function renderTopic(animate = false) {
+    const item = topics[selected];
+    const title = item.querySelector('strong').textContent;
+    const description = item.querySelector('.topic-source').textContent;
+    topics.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
+    response.querySelector('h3').textContent = title;
+    response.querySelector('p').textContent = description;
+    summary.querySelector('.topic-summary-title').textContent = title;
+    if (animate && !reduceMotion.matches) {
+      response.classList.remove('topic-changed');
+      requestAnimationFrame(() => requestAnimationFrame(() => response.classList.add('topic-changed')));
+    }
+  }
+  function moveTo(target) {
+    const hash = '#' + target.id;
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+    target.scrollIntoView({behavior: reduceMotion.matches ? 'instant' : 'smooth'});
+    target.focus({preventScroll:true});
+  }
+  renderTopic();
+  window.addEventListener('hf:languagechange', () => renderTopic());
+  topics.forEach((button, i) => button.addEventListener('click', () => {
+    if (selected !== i) {
+      selected = i;
+      renderTopic(true);
+    }
+  }));
+  document.querySelector('.topic-continue').addEventListener('click', event => {
+    event.preventDefault();
+    summary.hidden = false;
+    moveTo(contact);
+  });
+  summary.querySelector('a').addEventListener('click', event => {
+    event.preventDefault();
+    moveTo(document.getElementById('connect'));
+    topics[selected].focus({preventScroll:true});
+  });
 
   function closeMenu(returnFocus = false) {
     if (mobileNav.hidden) return;
@@ -42,37 +163,16 @@
     menuButton.setAttribute('aria-label', window.HF_I18N?.t(open ? 'menuClose' : 'menuOpen') || (open ? 'Close navigation' : 'Open navigation'));
     if (open) window.HF_I18N?.close();
   });
-  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    closeMenu();
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) target.focus({ preventScroll: true });
+  }));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
   document.addEventListener('click', event => {
     if (!mobileNav.hidden && !header.contains(event.target)) closeMenu();
   });
-  window.matchMedia('(min-width: 651px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
-
-  if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -35px 0px', threshold: .1 });
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-  } else {
-    document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
-  }
-
-  if (tilt && !prefersReducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
-    const parent = tilt.parentElement;
-    parent.addEventListener('pointermove', event => {
-      const bounds = parent.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      tilt.style.transform = 'rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 9).toFixed(2) + 'deg)';
-    });
-    parent.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
-  }
+  window.matchMedia('(min-width: 701px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
   // Contact details are always informational. Values render as plain text,
   // and direct call/email/map links appear only for valid published details.
