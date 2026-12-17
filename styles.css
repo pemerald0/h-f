@@ -296,3 +296,27 @@ img,svg{display:block;max-inline-size:100%}
   .desktop-nav a[aria-current="location"],.mobile-nav a[aria-current="location"]{text-decoration:underline}
   .topic-button[aria-pressed="true"]{border:2px solid Highlight}
 }
+
+/* Company dossier and regional trade scene */
+.brand-lockup strong{font:850 clamp(.72rem,1.48vw,1.13rem)/1.12 var(--sans);letter-spacing:.055em}
+.brand-lockup > span{font:650 .78rem/1.4 "HF Vazirmatn",Tahoma,sans-serif;letter-spacing:0;justify-self:start}
+.company-grid{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);align-items:center;gap:clamp(1.5rem,5vw,5rem)}
+.company-copy h2{font-size:clamp(2rem,4.15vw,4.65rem);line-height:1.13;margin:.35em 0;color:#142B45;text-wrap:balance}
+.company-copy p{font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.8;color:#35465a;max-inline-size:55ch}
+.company-lead{border-inline-start:2px solid #B99A60;padding-inline-start:1rem;margin-block:1.4rem 0}
+.company-lead dt{color:#4b5764;font-size:.83rem}
+.company-lead dd{margin:0;color:#142B45;font-size:1.1rem;font-weight:800}
+.trade-figure{margin:0;min-inline-size:0;overflow:hidden;border:1px solid #50708b;border-radius:clamp(1rem,3vw,2rem);background:#142B45;color:#E8E6DF;box-shadow:0 22px 44px #142b452e}
+.trade-stage{position:relative;aspect-ratio:1.36;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#224259 0%,#132a43 65%,#101e30 100%)}
+.trade-stage canvas,.trade-fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.trade-stage[data-live] .trade-fallback{visibility:hidden}
+.trade-caption{padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid #ffffff24;background:#20364ccc;flex-wrap:wrap}
+.trade-tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.trade-tags span{font-size:.84rem;color:#f6e3b5;border:1px solid #B99A6099;border-radius:2rem;padding:.16rem .56rem}
+.trade-caption p{font-size:.77rem;margin:.5rem 0 0;line-height:1.6}
+.trade-pause{border:1px solid #E8E6DF99;border-radius:2rem;background:transparent;color:#fff;padding:.45rem .8rem;min-height:44px;cursor:pointer;font:inherit;font-size:.82rem}
+.trade-pause:focus-visible{outline:2px solid #efd69f;outline-offset:3px}
+.directory-action[dir=ltr]{overflow-wrap:anywhere;min-width:0}
+@media(max-width:800px){.company-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.brand-lockup strong{font-size:.62rem}.brand-lockup > span{font-size:.69rem}}
+@media(prefers-reduced-motion:reduce){.trade-stage canvas,.trade-pause{display:none!important}.trade-stage[data-live] .trade-fallback{visibility:visible}}

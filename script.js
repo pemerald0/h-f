@@ -192,23 +192,35 @@
   }
 
   const asText = value => typeof value === 'string' ? value.trim() : '';
-  const phone = asText(config.phone);
-  const phoneHref = /^[+\d\s().-]{5,30}$/.test(phone) ? 'tel:' + phone.replace(/[^+\d]/g, '') : '';
-  const address = asText(config.address || config.location);
-  const email = asText(config.email);
-  const emailHref = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'mailto:' + email : '';
-  // If a field is populated but its syntax cannot be used for a direct link,
-  // show the text rather than constructing an unsafe or broken href.
-  setDetail('phone', phone, phoneHref || '');
-  setDetail('address', address, address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address) : '');
-  setDetail('email', email, emailHref || '');
-  if (phone && !phoneHref) document.getElementById('contact-phone-link').hidden = true;
-  if (email && !emailHref) document.getElementById('contact-email-link').hidden = true;
-
-  const person = asText(config.contactPerson);
-  if (person) {
-    document.getElementById('contact-person').textContent = person;
-    document.getElementById('contact-person-entry').hidden = false;
+  const phone = value => /^\+[\d ]{8,20}$/.test(value) ? 'tel:' + value.replace(/ /g, '') : '';
+  const email = value => /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(value) ? 'mailto:' + value : '';
+  const office = asText(config.phone);
+  if (phone(office)) setDetail('phone', office, phone(office));
+  function publish(kind, value, href) {
+    if (!href) return;
+    const link = document.getElementById('contact-' + kind + '-link');
+    link.href = href;
+    link.textContent = value;
+    document.getElementById('contact-' + kind + '-entry').hidden = false;
   }
-
+  const direct = asText(config.directPhone);
+  const general = asText(config.email);
+  const executive = asText(config.ceoEmail);
+  publish('direct', direct, phone(direct));
+  if (email(general)) {
+    setDetail('email', general, email(general));
+    document.getElementById('contact-email-entry').hidden = false;
+  }
+  publish('ceo-email', executive, email(executive));
+  const figure = document.getElementById('trade-figure');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const preload = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      preload.disconnect();
+      const scene = document.createElement('script');
+      scene.src = './assets/trade-scene.js';
+      document.head.append(scene);
+    }, {rootMargin:'160px'});
+    preload.observe(figure);
+  }
 })();
