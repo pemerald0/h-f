@@ -1,0 +1,5 @@
+Source: Natural Earth, Admin 0 Countries, 1:110m.
+Public domain: https://www.naturalearthdata.com/about/terms-of-use/
+Source data: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson
+Geographic outlines are generalized. Highlighted markets are not a statement regarding borders or shipping routes.
+6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f  .build/countries.geojson
