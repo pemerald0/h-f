@@ -129,12 +129,10 @@ img,svg{display:block;max-inline-size:100%}
 .directory-entry{display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;gap:.65rem;align-items:center;padding-block:.75rem;border-block-end:1px solid var(--line)}
 .directory-icon{display:grid;place-items:center;padding:.38rem;border:1px solid var(--line);border-radius:.25rem;color:var(--navy)}
 .directory-entry-body{display:grid;overflow-wrap:anywhere;line-height:1.4}
-.directory-value{font-weight:700}.directory-unconfirmed,.directory-detail-note,.directory-footnote{color:var(--muted)}
-.directory-detail-note,.directory-footnote{font-size:.79rem}
+.directory-value{font-weight:700}.directory-unconfirmed,.directory-detail-note{color:var(--muted)}
+.directory-detail-note{font-size:.79rem}
 .directory-action{padding:.4rem;border:1px solid var(--line);border-radius:.25rem;font-size:.8rem;font-weight:700;min-height:2.75rem;display:inline-flex;align-items:center;gap:.25rem}
 .directory-action:hover{border-color:var(--navy)}
-.directory-footnote{display:flex;gap:.5rem;margin-block-start:.75rem}
-.directory-footnote p{margin:0}.directory-footnote-icon{width:1rem;height:1rem;flex:none;border:1px solid;border-radius:50%;display:grid;place-items:center;font-size:.65rem;line-height:1;margin-block-start:.15rem}
 .site-footer{padding-block:1.4rem;background:var(--navy-deep);color:var(--paper)}
 .footer-top,.footer-bottom{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
 .footer-brand strong{font-size:1.45rem}.footer-brand span{font:700 .68rem/1 var(--sans);letter-spacing:.12em}

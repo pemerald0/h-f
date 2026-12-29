@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const dest=process.env.SCREENSHOT_DIR || '/tmp/';
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
-for(const l of ['en','fa','ar','zh','de','ru']) for(const width of [320,390,1440]){
+for(const l of ['en','fa','ar','zh','de','ru','tr']) for(const width of [320,390,1440]){
  const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}); const errs=[];
  p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://127.0.0.1:5097/?lang='+l);
@@ -51,5 +51,5 @@ await fallback.goto('http://127.0.0.1:5097/?lang=en');
 await fallback.locator('#about').scrollIntoViewIfNeeded();await fallback.waitForTimeout(250);
 assert.equal(await fallback.locator('.trade-stage canvas').count(),0);
 assert.equal(await fallback.locator('.trade-fallback').isVisible(),true);
-await browser.close();console.log('PASS 18 locale/width layouts; desktop/mobile motion and keyboard pause; reduced motion and no WebGL fallbacks');
+await browser.close();console.log('PASS 21 locale/width layouts; desktop/mobile motion and keyboard pause; reduced motion and no WebGL fallbacks');
 })().catch(e=>{console.error(e);process.exit(1)});

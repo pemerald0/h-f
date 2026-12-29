@@ -85,7 +85,7 @@ const strings = {
   emailUnpublished: "Email not yet published",
   emailAction: "Email",
   contactPerson: "POINT OF CONTACT",
-  directoryNote: "This is an information-only website. No messages are collected or stored here. Use the contact channels listed above.",
+
   callAria: "Call Hambazan Farhikhteh",
   mapAria: "View Hambazan Farhikhteh office on a map",
   emailAria: "Email Hambazan Farhikhteh",
@@ -184,7 +184,7 @@ const strings = {
   emailUnpublished: "Адрес почты пока не опубликован",
   emailAction: "Написать",
   contactPerson: "КОНТАКТНОЕ ЛИЦО",
-  directoryNote: "Этот сайт предназначен только для ознакомления. Сообщения здесь не собираются и не хранятся. Для связи воспользуйтесь указанными выше контактами.",
+
   callAria: "Позвонить в Hambazan Farhikhteh",
   mapAria: "Показать офис Hambazan Farhikhteh на карте",
   emailAria: "Написать в Hambazan Farhikhteh",
@@ -283,7 +283,7 @@ const strings = {
   emailUnpublished: "ایمیل هنوز منتشر نشده است",
   emailAction: "ایمیل",
   contactPerson: "مسئول ارتباط",
-  directoryNote: "این وب‌سایت صرفاً برای اطلاع‌رسانی است. هیچ پیامی در اینجا دریافت یا ذخیره نمی‌شود. برای ارتباط با شرکت، از اطلاعات بالا استفاده کنید.",
+
   callAria: "تماس تلفنی با همبازان فرهیخته",
   mapAria: "نمایش دفتر همبازان فرهیخته روی نقشه",
   emailAria: "ارسال ایمیل به همبازان فرهیخته",
@@ -382,7 +382,7 @@ const strings = {
   emailUnpublished: "邮箱地址尚未公布",
   emailAction: "发邮件",
   contactPerson: "联系人",
-  directoryNote: "本网站仅供信息查询，不收集或存储访客留言。如需联系，请使用上方的联系方式。",
+
   callAria: "致电 Hambazan Farhikhteh",
   mapAria: "在地图上查看 Hambazan Farhikhteh 的办公地点",
   emailAria: "向 Hambazan Farhikhteh 发送邮件",
@@ -481,7 +481,7 @@ const strings = {
   emailUnpublished: "E-Mail-Adresse noch nicht veröffentlicht",
   emailAction: "E-Mail",
   contactPerson: "ANSPRECHPERSON",
-  directoryNote: "Diese Website dient ausschließlich der Information. Es werden hier keine Nachrichten erfasst oder gespeichert. Nutzen Sie die oben aufgeführten Kontaktwege.",
+
   callAria: "Hambazan Farhikhteh anrufen",
   mapAria: "Büro von Hambazan Farhikhteh auf der Karte ansehen",
   emailAria: "E-Mail an Hambazan Farhikhteh senden",
@@ -580,7 +580,7 @@ const strings = {
   emailUnpublished: "البريد الإلكتروني لم يُنشر بعد",
   emailAction: "مراسلة",
   contactPerson: "مسؤول التواصل",
-  directoryNote: "هذا الموقع مخصص لعرض المعلومات فقط. لا تُجمع الرسائل أو تُخزَّن هنا. للتواصل، استخدم القنوات المذكورة أعلاه.",
+
   callAria: "الاتصال هاتفيًا بشركة Hambazan Farhikhteh",
   mapAria: "عرض مكتب Hambazan Farhikhteh على الخريطة",
   emailAria: "مراسلة Hambazan Farhikhteh عبر البريد الإلكتروني",
@@ -595,11 +595,109 @@ const strings = {
   selectedTopic: "مجال اهتمامك",
   continueTopic: "عرض بيانات الاتصال",
   changeTopic: "تغيير المجال"
- }
+ },
+ tr: {
+  "pageTitle": "Hambazan Farhikhteh | Uluslararası Gıda Ticareti",
+  "pageDescription": "1999 yılında İran’da tescil edilen Hambazan Farhikhteh, Orta Doğu ve Avrasya’da gıda tedariki, ithalatı ve ihracatı alanlarında faaliyet göstermektedir.",
+  "skip": "İçeriğe geç",
+  "navAbout": "Hakkımızda",
+  "navFocus": "Ticari talepler",
+  "navContact": "İletişim",
+  "navDetails": "İletişim bilgileri",
+  "navAboutMobile": "Hakkımızda",
+  "menuOpen": "Menüyü aç",
+  "menuClose": "Menüyü kapat",
+  "brandTop": "Hambazan Farhikhteh, sayfanın başına dön",
+  "mainNavigation": "Ana gezinme menüsü",
+  "mobileNavigation": "Mobil gezinme menüsü",
+  "languageLabel": "Dil",
+  "languageHeading": "GÖRÜNTÜLEME DİLİ",
+  "languageHelp": "Tercih ettiğiniz dili seçin",
+  "languageSelected": "Seçili",
+  "artAria": "Hareketli soyut marka görseli",
+  "directoryAria": "Hambazan Farhikhteh iletişim bilgileri",
+  "invitation": "İŞ BİRLİĞİNE DAVET",
+  "hero1": "Gelecek",
+  "hero2": "birlikte",
+  "hero3a": "bir ",
+  "hero3b": "bağla başlar.",
+  "heroDescription": "Orta Doğu ve Avrasya’daki işletmeler için gıda tedariki, ithalat ve ihracat olanaklarını bir araya getiriyoruz. Ticari ihtiyaçlarınızı ve olası iş birliği fırsatlarını görüşelim.",
+  "aboutCta": "Bizi tanıyın",
+  "artTop1": "İŞ BİRLİĞİ",
+  "artTop2": "BİR BAŞLANGIÇTIR.",
+  "scroll": "KEŞFETMEK İÇİN KAYDIRIN",
+  "heroFooter": "GIDA TEDARİKİ ✦ İTHALAT ✦ İHRACAT",
+  "marquee": "İŞ BİRLİĞİ İLETİŞİMLE BAŞLAR",
+  "aboutKicker": "ŞİRKETİMİZ",
+  "aboutIndex": "/ HAKKIMIZDA",
+  "about1": "Her güçlü",
+  "about2": "iş ilişkisi",
+  "about3": "bir adımla başlar.",
+  "aboutDescription": "Hambazan Farhikhteh ile uluslararası gıda ticaretine ilişkin ihtiyaçlarınızı ve iş birliği olanaklarını değerlendirin.",
+  "aboutLink": "Bilgilerimize ulaşın",
+  "aboutBaseline": "GIDA TEDARİKİNDE ULUSLARARASI İŞ BİRLİĞİ.",
+  "focusKicker": "TİCARİ TALEPLER",
+  "focusIndex": "/ TİCARET FIRSATLARI",
+  "focus1": "İş olanaklarını",
+  "focus2": "birlikte değerlendirelim.",
+  "focusDescription": "İşletmenizin ihtiyaçlarına uygun alanı seçin ve ekibimizle doğrudan iletişime geçin.",
+  "card1Title": "Gıda tedariki",
+  "card1Description": "Tedarik etmek istediğiniz gıda ürünlerini, gerekli miktarları ve hedef pazarınızı bizimle paylaşın.",
+  "card2Title": "İthalat ve ihracat",
+  "card2Description": "Sınır ötesi ticaret kapsamında görüşmek istediğiniz ürünleri, ülkeleri ve ticari gereklilikleri belirtin.",
+  "card3Title": "Ticari iş ortaklıkları",
+  "card3Description": "Şirketinizi, faaliyet gösterdiğiniz pazarları ve önerdiğiniz ticari işlemi veya iş birliğini tanıtın.",
+  "statementKicker": "YAKLAŞIMIMIZ",
+  "statementIndex": "/ GELECEK",
+  "statementOverline": "YENİ İŞ BİRLİKLERİNE AÇIK.",
+  "statement1": "Her şey",
+  "statement2": "bir ",
+  "statement3": "görüşmeyle başlar.",
+  "statementDescription": "Yeni iş ilişkileri ve ticari fırsatlar.",
+  "statementCta": "İletişim bilgilerimize ulaşın",
+  "contactKicker": "TİCARİ SORULAR",
+  "contactIndex": "/ İLETİŞİM",
+  "contactTitle": "Ekibimizle iletişime geçin",
+  "contactDescription": "Gıda tedariki, uluslararası ticaret ve olası ticari iş birlikleri hakkında şirket ofisimiz veya genel müdürümüzle doğrudan görüşebilirsiniz.",
+  "contactStatus": "HAMBAZAN FARHIKHTEH / TİCARİ İLETİŞİM",
+  "contactOverline": "İŞ GELİŞTİRME",
+  "contactInfo1": "Yeni ticari",
+  "contactInfo2": "bağlantılar kurun.",
+  "contactInfoDescription": "Ticari talepleriniz için şirket adınızı, ürün kategorisini, hedef pazarınızı ve ihtiyaçlarınızın kısa bir özetini bizimle paylaşmanızı rica ederiz.",
+  "directoryTitle": "ŞİRKET PROFİLİ",
+  "directoryReference": "BİLGİLER",
+  "businessName": "TİCARİ UNVAN",
+  "companyTopics": "Gıda tedariki · İthalat ve ihracat · Ticari iş ortaklıkları",
+  "telephone": "TELEFON",
+  "phoneUnpublished": "Telefon numarası henüz yayımlanmadı",
+  "awaitConfirmation": "Resmî teyit bekleniyor",
+  "call": "Ara",
+  "addressLabel": "OFİS ADRESİ",
+  "addressUnpublished": "Adres henüz yayımlanmadı",
+  "map": "Harita",
+  "emailLabel": "E-POSTA",
+  "emailUnpublished": "E-posta adresi henüz yayımlanmadı",
+  "emailAction": "E-posta",
+  "contactPerson": "İLETİŞİM KİŞİSİ",
+  "callAria": "Hambazan Farhikhteh şirketini telefonla arayın",
+  "mapAria": "Hambazan Farhikhteh ofisini haritada görüntüleyin",
+  "emailAria": "Hambazan Farhikhteh şirketine e-posta gönderin",
+  "backTop": "BAŞA DÖN",
+  "copyright": "TÜM HAKLARI SAKLIDIR.",
+  "footer1": "ULUSLARARASI GIDA TİCARETİ",
+  "footer2": "ORTA DOĞU VE AVRASYA",
+  "heroLead": "Sınırları aşan",
+  "heroEnd": "gıda ticareti.",
+  "heroPrimary": "Ticaret fırsatlarını keşfedin",
+  "replayMotion": "Animasyonu yeniden oynat",
+  "selectedTopic": "İlgilendiğiniz alan",
+  "continueTopic": "İletişim bilgilerini görüntüle",
+  "changeTopic": "Alanı değiştir"
+}
 };
 
-const names = {en:'English',fa:'فارسی',ar:'العربية',de:'Deutsch',ru:'Русский',zh:'简体中文'};
-const languageTags = {en:'en',fa:'fa-IR',ar:'ar',de:'de',ru:'ru',zh:'zh-CN'};
+const names = {en:'English',fa:'فارسی',ar:'العربية',de:'Deutsch',ru:'Русский',zh:'简体中文',tr:'Türkçe'};
+const languageTags = {en:'en',fa:'fa-IR',ar:'ar',de:'de',ru:'ru',zh:'zh-CN',tr:'tr-TR'};
 const rtl = new Set(['fa','ar']);
 const textTargets = {
  skip:'.skip-link',navAbout:'.desktop-nav a[href="#about"]',navFocus:'.desktop-nav a[href="#connect"]',navContact:'.desktop-nav a[href="#contact"]',
@@ -609,7 +707,7 @@ const textTargets = {
  focus1:'[data-i18n="focus1"]',focus2:'[data-i18n="focus2"]',focusDescription:'.focus-head > p',
 
  contactTitle:'[data-i18n="contactTitle"]',contactDescription:'.contact-head > p',contactOverline:'.contact-info-overline',contactInfo1:'[data-i18n="contactInfo1"]',contactInfo2:'[data-i18n="contactInfo2"]',contactInfoDescription:'.contact-info-copy > p',
- businessName:'.company-identity > .detail-kicker',companyTopics:'.company-identity > p',telephone:'#contact-phone-entry .detail-kicker',addressLabel:'#contact-address-entry .detail-kicker',emailLabel:'#contact-email-entry .detail-kicker',contactPerson:'#contact-person-entry .detail-kicker',directoryNote:'.directory-footnote p',
+ businessName:'.company-identity > .detail-kicker',companyTopics:'.company-identity > p',telephone:'#contact-phone-entry .detail-kicker',addressLabel:'#contact-address-entry .detail-kicker',emailLabel:'#contact-email-entry .detail-kicker',contactPerson:'#contact-person-entry .detail-kicker',
  backTop:'.back-top',footer1:'.footer-bottom > span:nth-child(2)',footer2:'.footer-bottom > span:nth-child(3)',
  languageHeading:'#language-panel-heading',languageHelp:'#language-panel-help'
 };
@@ -641,8 +739,10 @@ function setLead(selector, value, trailing = ' ') {
 }
 function readLanguage() {
  const urlLang = new URLSearchParams(window.location.search).get('lang');
- if (urlLang && Object.prototype.hasOwnProperty.call(strings,urlLang)) return urlLang;
- if (urlLang) return 'en';
+ if (urlLang) {
+   const short = urlLang.toLowerCase().split('-')[0];
+   return Object.prototype.hasOwnProperty.call(strings, short) ? short : 'en';
+ }
  const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
  const short = browserLang.toLowerCase().split('-')[0];
  return Object.prototype.hasOwnProperty.call(strings, short) ? short : 'en';
@@ -652,6 +752,8 @@ const trigger = document.getElementById('language-trigger');
 const panel = document.getElementById('language-panel');
 const options = Array.from(document.querySelectorAll('.language-option'));
 const code = document.getElementById('language-code');
+const count = document.querySelector('.language-panel-count');
+if (count) { const total = String(options.length).padStart(2, '0'); count.textContent = total + ' / ' + total; }
 const live = document.createElement('span');
 live.className = 'visually-hidden'; live.setAttribute('role','status'); live.setAttribute('aria-live','polite');
 document.getElementById('language-switcher').appendChild(live);
@@ -690,6 +792,8 @@ function translate(locale, announce = false) {
    const index = Number(el.dataset.profile);
    el.textContent = profile[index === 10 && el.dataset.paused === 'true' ? 11 : index];
  });
+ const ceo = document.querySelector('[data-profile="5"]');
+ if (ceo) { ceo.lang = current === 'fa' ? 'fa' : 'en'; ceo.dir = current === 'fa' ? 'rtl' : 'ltr'; }
  const brand = document.getElementById('hero-brand');
  brand.lang = current === 'fa' ? 'fa' : 'en';
  brand.textContent = current === 'fa' ? 'همبازان فرهیخته' : 'Hambazan Farhikhteh';

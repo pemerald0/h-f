@@ -13,9 +13,9 @@ const copy = {
   'معرفی شرکت', 'تأمین مواد غذایی در بازارهای بین‌المللی',
   'شرکت همبازان فرهیخته که در سال ۱۹۹۹ میلادی در ایران به ثبت رسیده است، در زنجیره تأمین بین‌المللی مواد غذایی فعالیت دارد. حوزه تخصصی شرکت، تأمین، واردات و صادرات محصولات غذایی با هدف پاسخ‌گویی به نیازهای تجاری فرامرزی است.',
   'فعالیت‌های تجاری همبازان فرهیخته بازارهای خاورمیانه و اوراسیا، از جمله ترکیه و روسیه، را در بر می‌گیرد. چشم‌انداز شرکت، گسترش حضور منطقه‌ای از طریق توسعه روابط تجاری و ورود به بازارهای جدید است.',
-  'بنیان‌گذار و مدیرعامل', 'Zh.Khaleghi', 'ایران', 'خاورمیانه', 'اوراسیا',
+  'بنیان‌گذار و مدیرعامل', 'ژیان خالقی', 'ایران', 'خاورمیانه', 'اوراسیا',
   'نمایی از محدوده جغرافیایی فعالیت شرکت؛ خطوط ارتباطی نشان‌دهنده مسیرهای واقعی حمل‌ونقل نیستند.',
-  'توقف چرخش', 'ادامه چرخش', 'تلفن دفتر', 'ایران، استان البرز، کرج، خیابان پاسداران جنوبی، بن‌بست شب‌نم، مجتمع شب‌نم', 'ارتباط مستقیم با مدیرعامل', 'مکاتبات عمومی', 'دفتر مدیرعامل'
+  'توقف چرخش', 'ادامه چرخش', 'تلفن دفتر', 'ایران، استان البرز، کرج، خیابان پاسداران جنوبی، بن‌بست شبنم، مجتمع شبنم', 'ارتباط مستقیم با مدیرعامل', 'مکاتبات عمومی', 'دفتر مدیرعامل'
  ],
  ar: [
   'نبذة عن الشركة', 'توريد الأغذية للأسواق الدولية',
@@ -48,7 +48,26 @@ const copy = {
   '创始人兼首席执行官', 'Zh.Khaleghi', '伊朗', '中东', '欧亚地区',
   '公司业务重点区域示意。图中连线不代表实际运输路线。',
   '暂停旋转', '继续旋转', '办公电话', '伊朗厄尔布尔士省卡拉季市，帕斯达兰南街，沙布纳姆尽头巷，沙布纳姆综合楼', '首席执行官直线', '一般咨询', '首席执行官办公室'
- ]
+ ],
+ tr: [
+  "Şirket profili",
+  "Uluslararası pazarlara gıda tedariki",
+  "1999 yılında İran’da tescil edilen Hambazan Farhikhteh, uluslararası gıda tedarik zincirinde faaliyet göstermektedir. Şirket, sınır ötesi ticari ihtiyaçlara yönelik gıda ürünlerinin tedariki, ithalatı ve ihracatında uzmanlaşmıştır.",
+  "Ticari faaliyetlerimiz, Türkiye ve Rusya dâhil olmak üzere Orta Doğu ve Avrasya pazarlarını kapsamaktadır. Yeni ticari ilişkiler geliştirerek ve farklı pazarlara açılarak bölgesel varlığımızı genişletmeyi hedefliyoruz.",
+  "Kurucu ve Genel Müdür",
+  "Zh.Khaleghi",
+  "İran",
+  "Orta Doğu",
+  "Avrasya",
+  "Şirketin coğrafi faaliyet alanının temsili görünümü; gerçek sevkiyat güzergâhlarını göstermez.",
+  "Dönüşü duraklat",
+  "Dönüşü sürdür",
+  "Ofis telefonu",
+  "Shabnam Sitesi, Shabnam Çıkmazı, Güney Pasdaran Caddesi, Kerec (Karaj), Elburz Eyaleti, İran",
+  "Genel Müdür doğrudan hattı",
+  "Genel talepler",
+  "Genel Müdürlük"
+]
 };
 window.HF_PROFILE = Object.freeze(copy);
 })();

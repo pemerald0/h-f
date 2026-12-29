@@ -46,10 +46,10 @@ No third-party API keys, server endpoints, trackers, cookies, contact-message co
 
 ## Languages and localization
 
-The site includes **English, Russian, Persian (Farsi), Simplified Chinese, German, and Arabic**. Use the globe-language selector in the header. The entire page and read-only contact directory update without reloading. Persian and Arabic use right-to-left layout; `?lang=ru`, `?lang=fa`, `?lang=zh`, `?lang=de`, and `?lang=ar` are shareable localized links. The site defaults to the visitor's supported browser language or English. No language preference is sent to a server or stored in local storage.
+The site includes **English, Russian, Persian (Farsi), Simplified Chinese, German, Arabic, and Turkish (Türkiye)**. Use the globe-language selector in the header. The entire page and read-only contact directory update without reloading. Persian and Arabic use right-to-left layout; `?lang=ru`, `?lang=fa`, `?lang=zh`, `?lang=de`, `?lang=ar`, and `?lang=tr` are shareable localized links. The site defaults to the visitor's supported browser language or English. No language preference is sent to a server or stored in local storage.
 
 Translations and accessibility strings are maintained together in `i18n.js`, while `config.js` stays the single source of truth for approved contact details. Company names, email addresses, international phone numbers, and the official address are not silently translated or reformatted.
 
 The Persian interface uses the local Vazirmatn font. Its SIL Open Font License is in `assets/fonts/`. No external font services are requested. The full supplied brand lockup is in `assets/hambazan-brand.jpg`; the navigation reuses its emblem in a small frame.
 
-Verification:** `node --check i18n.js`, `node --check script.js`; translation-key parity across all six dictionaries. Check the real GitHub Pages site on desktop and mobile for final visual QA after deployment.
+Verification:** `node --check i18n.js`, `node --check script.js`; translation-key parity across all seven dictionaries. Check the real GitHub Pages site on desktop and mobile for final visual QA after deployment.
